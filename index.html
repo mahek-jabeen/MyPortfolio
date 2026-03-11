@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahek Jabeen - Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-pills">
+                <a href="index.html" class="nav-pill active">Dashboard</a>
+                <a href="projects.html" class="nav-pill">Projects</a>
+                <a href="experience.html" class="nav-pill">Experience</a>
+                <a href="about.html" class="nav-pill">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page">
+            <div class="grid">
+                <!-- Hero Section -->
+                <section class="card hero">
+                    <div class="hero-content">
+                        <div class="hero-left">
+                            <div class="greeting">Hi, I'm</div>
+                            <h1 class="name-heading">Mahek Jabeen</h1>
+                            <h2 class="subtitle">I am an upcoming Software Development Engineer and currently a pre-final year Computer Science Engineering student based in Hyderabad, India.</h2>
+                            
+                            <div class="hero-buttons">
+                                <a href="#" class="btn-primary">Resume</a>
+                                <a href="mailto:mahekjabeen07@gmail.com" class="btn-outline">Contact Me</a>
+                            </div>
+                        </div>
+                        <div class="hero-right">
+                            <!-- Empty for balance -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact Section -->
+                <section class="card contact">
+                    <h3 class="card-title">Get in Touch</h3>
+                    <div class="contact-grid">
+                        <a href="www.linkedin.com/in/mahek-jabeen-7890302a2" target="_blank" class="contact-card">
+                            <i class="fab fa-linkedin contact-icon"></i>
+                            <span class="contact-label">LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/mahek-jabeen" target="_blank" class="contact-card">
+                            <i class="fab fa-github contact-icon"></i>
+                            <span class="contact-label">GitHub</span>
+                        </a>
+                        <a href="mailto:mahekjabeen07@gmail.com" class="contact-card">
+                            <i class="fas fa-envelope contact-icon"></i>
+                            <span class="contact-label">Email</span>
+                        </a>
+                        <div class="contact-card" id="phone-card" onclick="togglePhone()">
+                            <i class="fas fa-phone contact-icon"></i>
+                            <span class="contact-label">Phone</span>
+                            <a href="tel:9491154067" class="phone-number" id="phone-number">9491154067</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Achievements Section -->
+                <section class="card achievements">
+                    <h3 class="card-title">Achievements</h3>
+                    <h3 class="achievements-subtitle">Highlights of my growth and accomplishments.</h3>
+                    <div class="achievement-gallery">
+                        <div class="photo-stack">
+                            <div class="achievement-card achievement-1">
+                                <img src="images/devtown-certificate.jpg" alt="DevTown Campus Ambassador Certificate">
+                                <div class="achievement-label">DevTown Certificate</div>
+                            </div>
+                            <div class="achievement-card achievement-2">
+                                <img src="images/internshala-certificate.png" alt="Internshala Certificate">
+                                <div class="achievement-label">Internshala Certificate</div>
+                            </div>
+                            <div class="achievement-card achievement-3">
+                                <img src="images/internship-office.jpg" alt="Internship Office Building">
+                                <div class="achievement-label">Internship Office</div>
+                            </div>
+                            <div class="achievement-card achievement-3">
+                                <img src="images/work.jpeg" alt="Internship Work">
+                                <div class="achievement-label">work</div>
+                            </div>
+                            <div class="achievement-card achievement-3">
+                                <img src="images/interns.jpeg" alt="Internship Office Building">
+                                <div class="achievement-label">Internship</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Skills Section -->
+                <section class="card skills">
+                    <h3 class="card-title">Skills / Technologies</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#ED8B00" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                <path fill="#F5DE19" d="M12 2v20c5.16-1.26 9-6.45 9-12V7l-9-4.5z"/>
+                            </svg>
+                            <span class="skill-name">Java</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#3776AB" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                <path fill="#FFD43B" d="M12 2v20c5.16-1.26 9-6.45 9-12V7l-9-4.5z"/>
+                            </svg>
+                            <span class="skill-name">Python</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <rect fill="#F7DF1E" x="2" y="2" width="20" height="20" rx="2"/>
+                                <text x="12" y="16" text-anchor="middle" fill="#000" font-family="Arial" font-size="8" font-weight="bold">JS</text>
+                            </svg>
+                            <span class="skill-name">JavaScript</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#E34F26" d="M12 17.56L4.07 16.13L2 6.44h20L19.93 16.13L12 17.56zM4.44 8.33l.84 4.74 6.72 1.44 6.72-1.44.84-4.74H4.44z"/>
+                                <path fill="#FFF" d="M12 15.27l-4.35-.93-.3-3.33h4.65V8.33H6.9l.75 8.4 4.35 1.18v-3.64z"/>
+                            </svg>
+                            <span class="skill-name">HTML</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#1572B6" d="M12 17.56L4.07 16.13L2 6.44h20L19.93 16.13L12 17.56zM4.44 8.33l.84 4.74 6.72 1.44 6.72-1.44.84-4.74H4.44z"/>
+                                <path fill="#33A9DC" d="M12 15.27l4.35-.93.3-3.33H12V8.33h5.1l-.75 8.4L12 17.91v-3.64z"/>
+                            </svg>
+                            <span class="skill-name">CSS</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#61DAFB" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                <circle fill="#61DAFB" cx="12" cy="12" r="3"/>
+                                <path fill="#61DAFB" d="M12 2v20c5.16-1.26 9-6.45 9-12V7l-9-4.5z"/>
+                            </svg>
+                            <span class="skill-name">React</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#000" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                <path fill="#FFF" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+                            </svg>
+                            <span class="skill-name">Flask</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#009688" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                <path fill="#FFF" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
+                            </svg>
+                            <span class="skill-name">FastAPI</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#47A248" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                <path fill="#FFF" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
+                            </svg>
+                            <span class="skill-name">MongoDB</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#336791" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                <path fill="#FFF" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
+                            </svg>
+                            <span class="skill-name">SQL</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#007ACC" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                <path fill="#FFF" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
+                            </svg>
+                            <span class="skill-name">VS Code</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#F05032" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                <path fill="#FFF" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
+                            </svg>
+                            <span class="skill-name">Git</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#181717" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                <path fill="#FFF" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
+                            </svg>
+                            <span class="skill-name">GitHub</span>
+                        </div>
+                        <div class="skill-item">
+                            <svg class="skill-icon" viewBox="0 0 24 24">
+                                <path fill="#6DB33F" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                <path fill="#FFF" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
+                            </svg>
+                            <span class="skill-name">Spring Boot</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+<script>
+        function togglePhone() {
+            const phoneNumber = document.getElementById('phone-number');
+            phoneNumber.classList.toggle('visible');
+        }
+    </script>
+</body>
+</html>

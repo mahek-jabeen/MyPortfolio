@@ -1,0 +1,1488 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body {
+    background: #e6e6e6;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #ffffff;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 8px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.grid {
+    width: 100%;
+    height: auto;
+    min-height: calc(100vh - 16px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+}
+
+.card {
+    background: #0b0b0b;
+    border-radius: 24px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 
+        0 8px 32px rgba(0,0,0,0.3),
+        inset 0 0 0 1px rgba(255,255,255,0.03);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Responsive Rule */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        height: auto;
+    }
+    
+    .page {
+        height: auto;
+    }
+    
+    /* Mobile achievement cards */
+    .achievement-card {
+        width: 240px;
+        height: 170px;
+    }
+    
+    .achievement-2 {
+        margin-left: -60px;
+    }
+    
+    .achievement-3 {
+        margin-left: -60px;
+    }
+}
+
+/* Ensure grid container doesn't override rounding */
+.home-grid > div {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* Container with minimal spacing */
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 8px 12px;   /* VERY SMALL SPACE */
+    box-sizing: border-box;
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+    .container {
+        padding: 6px 10px;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 4px 8px;
+    }
+}
+
+/* Navigation */
+.navbar {
+    background-color: #e9e9e9;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    width: 100%;
+}
+
+/* Navigation Container */
+.nav-container {
+    width: 100%;
+    padding: 0 40px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* Tablet Navigation Responsive */
+@media (max-width: 1024px) {
+    .nav-container {
+        padding: 0 25px;
+    }
+}
+
+/* Mobile Navigation Responsive */
+@media (max-width: 768px) {
+    .nav-container {
+        padding: 0 15px;
+    }
+}
+
+.nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 0.25rem;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    justify-content: center;
+}
+
+.nav-pill {
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    color: #333;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: clamp(0.875rem, 1vw, 1rem);
+    white-space: nowrap;
+}
+
+.nav-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.nav-pill.active {
+    background-color: #111;
+    color: #ffffff;
+    border-color: #111;
+}
+
+/* Main Content */
+.main-content {
+    width: 100%;
+    padding: 0 40px;
+    margin: 0;
+}
+
+/* Tablet Main Content Responsive */
+@media (max-width: 1024px) {
+    .main-content {
+        padding: 0 25px;
+    }
+}
+
+/* Mobile Main Content Responsive */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 0 15px;
+    }
+}
+
+/* Dashboard Grid System - Strict 2x2 Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    width: 100%;
+}
+
+/* Mobile Responsive - Single Column */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Card Styles - Removed conflicting properties */
+.card {
+    background-color: #111;
+    padding: 32px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+h3 {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+h4 {
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+p, span, div {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+}
+
+/* Global Typography Updates */
+.card-title {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+/* Greeting and Name */
+.greeting {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: #888;
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+}
+
+.name-heading {
+    font-size: clamp(2.2rem, 3vw, 3.8rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #ffffff 0%, #cccccc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: #cccccc;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.intro-paragraph {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    line-height: 1.8;
+    color: #cccccc;
+    margin-bottom: 2rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.875rem 2rem;
+    border-radius: 0.75rem;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    white-space: nowrap;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: 0.01em;
+}
+
+.btn-primary {
+    background-color: #ffffff;
+    color: #111;
+}
+
+.btn-primary:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+}
+
+/* Hero Section - Safwan Tech Style */
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100%;
+    padding: 40px;
+}
+
+.hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-right {
+    /* Empty for balance */
+    display: none;
+}
+
+.greeting {
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.name-heading {
+    font-size: 52px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+    color: #ffffff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.03em;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    opacity: 0.9;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.intro-paragraph {
+    font-size: 1rem;
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 500px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 2rem;
+}
+
+.btn-primary {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: 0.01em;
+}
+
+.btn-primary:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: 0.01em;
+}
+
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+}
+
+/* Contact Section - 2x2 Grid Layout */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #ffffff;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 140px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+}
+
+.contact-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.contact-label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #ffffff;
+    text-align: center;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.phone-number {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    margin-top: 8px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    text-align: center;
+    display: block;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.phone-number.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Achievements Section - Stacked Photo Cards */
+.achievements-subtitle {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    color: #888;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    text-align: center;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.achievements-container {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Old achievement card styles - replaced with new stack layout */
+
+.achievement-card img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.achievement-label {
+    padding: clamp(0.5rem, 2vw, 0.75rem);
+    font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+    font-weight: 500;
+    color: #ffffff;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+/* Stacked and Tilted Positions - Safwan Exact Style */
+.achievement-1 {
+    z-index: 1;
+    transform: translate(-50%, -20px) rotate(-5deg);
+    left: 50%;
+    top: 50%;
+}
+
+.achievement-2 {
+    z-index: 2;
+    transform: translate(-50%, 0px) rotate(0deg);
+    left: 50%;
+    top: 50%;
+}
+
+.achievement-3 {
+    z-index: 3;
+    transform: translate(-50%, -15px) rotate(5deg);
+    left: 50%;
+    top: 50%;
+}
+
+/* Hover Effects - Safwan Style */
+.achievement-card:hover {
+    transform: translate(-50%, 0px) rotate(0deg) scale(1.08);
+    z-index: 10;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.achievement-card:hover .achievement-label {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Mobile Responsive - Safwan Exact Style */
+@media (max-width: 768px) {
+    .achievements-container {
+        height: clamp(350px, 75vh, 500px);
+    }
+    
+    .achievement-card {
+        width: 80%;
+        max-width: 400px;
+        height: 250px;
+    }
+    
+    .achievement-label {
+        padding: 0.5rem;
+        font-size: 0.75rem;
+    }
+    
+    /* Mobile stacking - Safwan Style */
+    .achievement-1 {
+        transform: translate(-50%, -15px) rotate(-4deg);
+        left: 50%;
+        top: 50%;
+    }
+    
+    .achievement-2 {
+        transform: translate(-50%, 0px) rotate(0deg);
+        left: 50%;
+        top: 50%;
+    }
+    
+    .achievement-3 {
+        transform: translate(-50%, -10px) rotate(4deg);
+        left: 50%;
+        top: 50%;
+    }
+}
+
+/* Small Mobile - Safwan Exact Style */
+@media (max-width: 480px) {
+    .achievements-container {
+        height: clamp(300px, 70vh, 450px);
+    }
+    
+    .achievement-card {
+        width: 85%;
+        max-width: 320px;
+        height: 200px;
+    }
+    
+    .achievement-label {
+        font-size: 0.7rem;
+        padding: 0.4rem;
+    }
+    
+    /* Small mobile stacking - Safwan Style */
+    .achievement-1 {
+        transform: translate(-50%, -10px) rotate(-3deg);
+        left: 50%;
+        top: 50%;
+    }
+    
+    .achievement-2 {
+        transform: translate(-50%, 0px) rotate(0deg);
+        left: 50%;
+        top: 50%;
+    }
+    
+    .achievement-3 {
+        transform: translate(-50%, -5px) rotate(3deg);
+        left: 50%;
+        top: 50%;
+    }
+}
+
+.achievement-gallery {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.photo-stack {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    height: 100%;
+    padding-left: 120px;
+}
+
+.achievement-card {
+    width: 320px;
+    height: 220px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.achievement-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Professional horizontal stacking with overlap */
+.achievement-1 {
+    margin-left: 0;
+    z-index: 1;
+}
+
+.achievement-2 {
+    margin-left: -80px;
+    z-index: 2;
+}
+
+.achievement-3 {
+    margin-left: -80px;
+    z-index: 1;
+}
+
+/* Professional hover effects */
+.achievement-card:hover {
+    transform: translateY(-8px);
+    z-index: 10;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Skills Section - Minimal Clean Layout with Brand Colors */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 32px;
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: all 0.2s ease;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.skill-item:hover .skill-icon {
+    transform: scale(1.05);
+    opacity: 0.8;
+}
+
+.skill-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+}
+
+.skill-name {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Projects Page - Full Width 2-Column Layout */
+.projects-container {
+    width: 100%;
+    padding: 0 40px;
+    margin: 0;
+}
+
+.page-title {
+    text-align: center;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: #111;
+    letter-spacing: -0.02em;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Strict 2-Column Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    width: 100%;
+}
+
+/* Mobile Responsive - Single Column */
+@media (max-width: 992px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablet Responsive - Reduced Padding */
+@media (max-width: 1024px) {
+    .projects-container {
+        padding: 0 25px;
+    }
+}
+
+/* Mobile Responsive - Minimal Padding */
+@media (max-width: 768px) {
+    .projects-container {
+        padding: 0 15px;
+    }
+}
+
+/* Project Cards - Wide Rectangular */
+.project-card {
+    background-color: #111;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+.project-image {
+    height: 250px;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.02);
+}
+
+.project-content {
+    padding: clamp(1.5rem, 4vw, 2rem);
+}
+
+.project-title {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.project-description {
+    color: #cccccc;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tag {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: clamp(0.75rem, 1.2vw, 0.8rem);
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.01em;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.project-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.project-buttons .btn {
+    flex: 1;
+    min-width: 120px;
+    justify-content: center;
+}
+
+/* Featured Project Preview Frame */
+.project-preview-frame {
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featured-project-card:hover .project-preview-frame {
+    transform: scale(1.01);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.project-preview-frame .browser-bar {
+    background-color: #2a2a2a;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-preview-frame .browser-dots {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.project-preview-frame .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.project-preview-frame .dot:hover {
+    transform: scale(1.2);
+}
+
+.project-preview-frame .dot-red {
+    background-color: #ff5f56;
+}
+
+.project-preview-frame .dot-yellow {
+    background-color: #ffbd2e;
+}
+
+.project-preview-frame .dot-green {
+    background-color: #27c93f;
+}
+
+.project-preview-frame .browser-url {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+    color: #888;
+    font-family: 'Courier New', monospace;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-preview-frame .browser-content {
+    position: relative;
+    background-color: #ffffff;
+}
+
+.project-live-preview {
+    width: 100%;
+    height: 300px;
+    border: none;
+    display: block;
+}
+
+/* Experience Page */
+.experience-container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.timeline {
+    position: relative;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, #666 0%, #333 50%, #666 100%);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 4rem;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.timeline-left {
+    justify-content: flex-end;
+    padding-right: calc(50% + 40px);
+}
+
+.timeline-right {
+    justify-content: flex-start;
+    padding-left: calc(50% + 40px);
+}
+
+.timeline-node {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.node-dot {
+    width: 20px;
+    height: 20px;
+    background-color: #111;
+    border: 3px solid #666;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-card {
+    background-color: #111;
+    border-radius: 1.25rem;
+    padding: clamp(1.5rem, 4vw, 2rem);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+}
+
+.timeline-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.experience-title {
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+.experience-company {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    color: #888;
+    margin-bottom: 0.5rem;
+}
+
+.experience-date {
+    font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.experience-description {
+    color: #cccccc;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+}
+
+.experience-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* About Page */
+.about-container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.about-card {
+    background-color: #111;
+    border-radius: 1.25rem;
+    padding: clamp(2rem, 5vw, 3rem);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    height: auto;
+}
+
+.about-title {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #ffffff;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+.about-text {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.8;
+    color: #cccccc;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.about-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.detail-section h3 {
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+.detail-section p {
+    color: #cccccc;
+    margin-bottom: 0.5rem;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+}
+
+/* Contact Page */
+.contact-container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.contact-card {
+    background-color: #111;
+    border-radius: 1.25rem;
+    padding: clamp(2rem, 5vw, 3rem);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    width: 100%;
+    height: auto;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-title {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
+
+.contact-info {
+    margin-bottom: 3rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    color: #666;
+}
+
+.contact-details h3 {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.01em;
+}
+
+.contact-details a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+}
+
+.contact-details a:hover {
+    color: #ffffff;
+}
+
+.contact-social h3 {
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+.social-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.contact-message p {
+    color: #cccccc;
+    line-height: 1.6;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+}
+
+/* Responsive Design - Mobile First */
+@media (max-width: 767px) {
+    .navbar {
+        padding: 0.75rem 0;
+    }
+    
+    .nav-pills {
+        padding: 0.5rem;
+        gap: 0.25rem;
+    }
+    
+    .nav-pill {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    .main-content,
+    .projects-container,
+    .experience-container,
+    .about-container,
+    .contact-container {
+        padding: 1rem;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .project-buttons {
+        flex-direction: column;
+    }
+    
+    .social-buttons {
+        flex-direction: column;
+    }
+    
+    .highlights-stats {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .skill-tags {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .timeline-item {
+        margin-bottom: 2rem;
+    }
+    
+    .timeline-card {
+        padding: 1.5rem;
+    }
+    
+    .social-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+    }
+    
+    .social-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+    
+    .project-live-preview {
+        height: 220px;
+    }
+    
+    .project-preview-frame .browser-bar {
+        padding: 0.5rem 0.75rem;
+        gap: 0.75rem;
+    }
+    
+    .project-preview-frame .browser-url {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.5rem;
+    }
+    
+    .project-preview-frame .dot {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+/* Tablet adjustments */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .timeline-line {
+        left: 20px;
+    }
+    
+    .timeline-left,
+    .timeline-right {
+        padding-left: 60px;
+        padding-right: 20px;
+        justify-content: flex-start;
+    }
+    
+    .timeline-node {
+        left: 20px;
+    }
+    
+    .timeline-card {
+        max-width: 100%;
+    }
+}
+
+/* Small mobile adjustments */
+@media (max-width: 480px) {
+    .container,
+    .nav-container,
+    .main-content,
+    .projects-container,
+    .experience-container,
+    .about-container,
+    .contact-container {
+        width: 98%;
+        padding: 1rem 0.5rem;
+    }
+    
+    .card {
+        padding: 15px;
+    }
+    
+    .project-live-preview {
+        height: 200px;
+    }
+    
+    .project-preview-frame .browser-url {
+        display: none;
+    }
+    
+    .project-preview-frame .browser-bar {
+        justify-content: center;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e9e9e9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #666;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Button disabled state */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.project-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Prevent text overflow */
+* {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Ensure no horizontal overflow */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+/* Fluid spacing */
+.section {
+    padding: clamp(2rem, 5vw, 4rem) 0;
+}
+
+/* Flexible margins */
+.margin-bottom {
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+/* Flexible padding */
+.padding {
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+/* Zoom level optimizations */
+@media (min-resolution: 120dpi) {
+    .container,
+    .nav-container,
+    .main-content,
+    .projects-container,
+    .experience-container,
+    .about-container,
+    .contact-container {
+        width: 97%;
+    }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .nav-pill {
+        font-size: clamp(0.8rem, 0.9vw, 0.95rem);
+    }
+}
